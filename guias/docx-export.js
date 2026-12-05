@@ -42,9 +42,9 @@ function zip(entries) {
 export function buildResponseDocx(guide, answers = {}, identity = {}, exportedAt = new Date()) {
   const title = `Respuestas de estudio de la clase ${guide.number}`
   const completed = guide.questions.filter(q => String(answers[q.id] ?? '').trim()).length
-  let body = paragraph(title, 'Title') + paragraph('Historia de la Filosofía III') + paragraph(guide.title)
+  let body = paragraph(title, 'Title') + paragraph(guide.courseName || 'Historia de la Filosofía III') + paragraph(guide.title)
   body += paragraph(`Nombre: ${identity.name || 'Sin indicar'}`) + paragraph(`Grupo: ${identity.group || 'Sin indicar'}`)
-  body += paragraph(`Guía: HFIII-${String(guide.number).padStart(2, '0')}. Revisión: ${guide.revisedAt}.`)
+  body += paragraph(`Guía: ${guide.courseCode || 'HFIII'}-${String(guide.number).padStart(2, '0')}. Revisión: ${guide.revisedAt}.`)
   body += paragraph(`Fecha de exportación: ${new Intl.DateTimeFormat('es', {dateStyle:'long',timeStyle:'short'}).format(exportedAt)}.`)
   body += paragraph(`Respuestas con texto: ${completed} de ${guide.questions.length}. Revisión y calificación a cargo del profesor.`)
   for (const [i, question] of guide.questions.entries()) {

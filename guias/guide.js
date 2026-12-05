@@ -55,7 +55,7 @@ if (source) {
       const current = values()
       const bytes = buildResponseDocx(guide, current.answers, current)
       const url = URL.createObjectURL(new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}))
-      const a = document.createElement('a');a.href = url;a.download = `HFIII-Clase-${String(guide.number).padStart(2,'0')}-Respuestas.docx`
+      const a = document.createElement('a');a.href = url;a.download = `${guide.courseCode || 'HFIII'}-Clase-${String(guide.number).padStart(2,'0')}-Respuestas.docx`
       document.body.append(a);a.click();a.remove();setTimeout(() => URL.revokeObjectURL(url), 60000)
       document.getElementById('download-status').textContent = 'Documento de respuestas preparado. Su entrega al profesor se realiza por el medio acordado.'
     } catch {
