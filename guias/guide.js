@@ -1,4 +1,4 @@
-import { buildResponseDocx } from './docx-export.js'
+import { buildResponseDocx } from './docx-export.js?v=20261208'
 const source = document.getElementById('guide-data')
 if (source) {
   const guide = JSON.parse(source.textContent)
@@ -17,6 +17,7 @@ if (source) {
     progress.value = answered
   }
   function save() {
+    clearTimeout(saveTimer); saveTimer = undefined
     const draft = {...values(), revision:guide.version, savedAt:new Date().toISOString()}
     try {
       localStorage.setItem(key, JSON.stringify(draft)); storageAvailable = true; saved = true
@@ -65,10 +66,14 @@ if (source) {
   erase.addEventListener('click', () => {
     if (!window.confirm('¿Eliminar el borrador de esta guía guardado en este dispositivo?')) return
     clearTimeout(saveTimer)
+    saveTimer = undefined
     for (const field of fields) field.value = ''
     name.value = '';group.value = ''
-    try {localStorage.removeItem(key)} catch {}
-    count();status.textContent = 'Borrador eliminado de este dispositivo.'
+    let removed = true
+    try {localStorage.removeItem(key)} catch {removed = false}
+    count();status.textContent = removed
+      ? 'Borrador eliminado de este dispositivo.'
+      : 'Los campos se vaciaron, pero no se pudo eliminar el borrador guardado en este dispositivo. Puede reaparecer al abrir la guía.'
     document.getElementById('download-status').textContent = ''
   })
   document.getElementById('response-workspace').hidden = false
